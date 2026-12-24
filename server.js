@@ -7,8 +7,8 @@ import crypto from "crypto";
 const app = express();
 
 const allowedOrigins = [
-  "https://www.accesstream.com.br",
-  "https://accesstream.com.br"
+  "https://www.acesstream.com.br",
+  "https://acesstream.com.br"
 ];
 
 const corsOptions = {
