@@ -5,7 +5,27 @@ import fetch from "node-fetch";
 import crypto from "crypto";
 
 const app = express();
-app.use(cors()); // em produção restrinja o origin
+
+const allowedOrigins = [
+  "https://www.accesstream.com.br",
+  "https://accesstream.com.br"
+];
+
+const corsOptions = {
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, origin || true);
+    } else {
+      callback(new Error("Origem não permitida pelo CORS"));
+    }
+  },
+  credentials: true,
+  methods: ["GET", "POST", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+  optionsSuccessStatus: 204
+};
+
+app.use(cors(corsOptions));
 app.use(express.json());
 
 // variáveis (defina no Render)
